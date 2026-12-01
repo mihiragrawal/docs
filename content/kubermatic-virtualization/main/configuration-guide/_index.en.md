@@ -363,6 +363,14 @@ When `enabled: true`, KubeV will not reach out to the public internet during ins
 | `helmRegistry.insecure` | No | Disable TLS verification for the Helm registry. |
 | `packageRepository` | No | URL of an internal OS package repository (RPMs, DEBs, or binaries) used during node provisioning and upgrades. |
 
+### Installing with Preloaded Images
+
+If every host already holds the platform images in containerd (for example, imported from a tarball), the install starts the components from the images on the host.
+
+Every image must be present on every host before you run `kubev apply`; a missing image that no registry serves leaves its pod in `ImagePullBackOff`.
+
+VM migrations with Forklift still pull the `virt-v2v` image from a registry. To migrate VMs, keep a registry reachable that serves this image.
+
 ### Preparing an Air-Gapped Environment
 
 Before running `kubev apply` in offline mode, the following must be in place:
